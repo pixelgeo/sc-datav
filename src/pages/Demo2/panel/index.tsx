@@ -126,7 +126,7 @@ export default function Panel() {
     return () => {
       unMapPlaySub();
     };
-  }, []);
+  }, [leftBox, leftBox1, leftBox2, rightBox, rightBox1, rightBox2, topBox]);
 
   return (
     <AutoFit>

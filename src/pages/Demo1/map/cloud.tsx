@@ -105,7 +105,7 @@ const cpos = new Vector3();
 const cquat = new Quaternion();
 const scale = new Vector3();
 
-export const setUpdateRange = (
+const setUpdateRange = (
   attribute: BufferAttribute,
   updateRange: { start: number; count: number }
 ): void => {
@@ -114,7 +114,7 @@ export const setUpdateRange = (
 
 const context = createContext<React.RefObject<CloudState[]>>(null!);
 
-export const Clouds = ({
+const Clouds = ({
   children,
   range,
   limit = 200,
@@ -277,7 +277,7 @@ export const Clouds = ({
   );
 };
 
-export const CloudInstance = ({
+const CloudInstance = ({
   opacity = 1,
   speed = 0,
   bounds = [5, 1, 1],
@@ -293,15 +293,10 @@ export const CloudInstance = ({
   ref: fref,
   ...props
 }: CloudProps) => {
-  function random() {
-    const x = Math.sin(seed++) * 10000;
-    return x - Math.floor(x);
-  }
-
   const parent = useContext(context);
   const ref = useRef<Group>(null!);
   const uuid = useId();
-  const clouds: CloudState[] = useMemo(() => {
+  const cloudItems: CloudState[] = useMemo(() => {
     return [...new Array(segments)].map(
       (_, index) =>
         ({
@@ -320,8 +315,14 @@ export const CloudInstance = ({
   }, [segments, uuid]);
 
   useLayoutEffect(() => {
-    clouds.forEach((cloud, index) => {
-      applyProps(cloud as any, {
+    let seedValue = seed;
+    const random = () => {
+      const x = Math.sin(seedValue++) * 10000;
+      return x - Math.floor(x);
+    };
+
+    cloudItems.forEach((cloud, index) => {
+      applyProps(cloud, {
         volume,
         color,
         speed,
@@ -366,25 +367,27 @@ export const CloudInstance = ({
             )) * volume;
     });
   }, [
-    concentrate,
     bounds,
-    fade,
+    cloudItems,
     color,
-    opacity,
+    concentrate,
+    distribute,
+    fade,
     growth,
-    volume,
+    opacity,
     seed,
     segments,
+    smallestVolume,
     speed,
+    volume,
   ]);
 
   useLayoutEffect(() => {
-    const temp = clouds;
-    parent.current = [...parent.current, ...temp];
+    parent.current = [...parent.current, ...cloudItems];
     return () => {
       parent.current = parent.current.filter((item) => item.uuid !== uuid);
     };
-  }, [clouds]);
+  }, [cloudItems, parent, uuid]);
 
   useImperativeHandle(fref, () => ref.current, []);
 

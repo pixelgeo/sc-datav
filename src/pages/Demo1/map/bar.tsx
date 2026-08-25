@@ -45,7 +45,7 @@ export default function Bar(props: CityBarProps) {
     factor = 5,
     max = 1000,
   } = props;
-  let dirMap = { x: 1.0, y: 2.0, z: 3.0 };
+  const dirMap = { x: 1.0, y: 2.0, z: 3.0 } as const;
 
   const quanRef = useRef<Mesh>(null!);
   const bar = useConfigStore((s) => s.bar);
@@ -54,7 +54,7 @@ export default function Bar(props: CityBarProps) {
 
   const barHeight = useMemo(() => {
     return 4.0 * factor * (value / max);
-  }, []);
+  }, [factor, max, value]);
 
   useFrame((_, delta) => {
     quanRef.current.rotation.z += delta + 0.02;

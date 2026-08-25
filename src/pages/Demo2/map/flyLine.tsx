@@ -30,14 +30,14 @@ export default function FlyLine(props: FlyLineProps) {
     const centerPoint = data[0].center;
 
     return data.map((el) => {
-      let point = el.center;
+      const point = el.center;
       const center = new Vector3()
         .addVectors(centerPoint, point)
         .multiplyScalar(0.5)
         .setZ(5);
       return new QuadraticBezierCurve3(centerPoint, center, point);
     });
-  }, []);
+  }, [data]);
 
   useFrame((_, delta) => {
     texture.offset.x -= delta / 5;

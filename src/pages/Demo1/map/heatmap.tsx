@@ -9,7 +9,7 @@ import {
 } from "three";
 import type { GeoProjection } from "d3-geo";
 import type { ThreeElements } from "@react-three/fiber";
-//@ts-ignore
+// @ts-expect-error keli-heatmap.js does not provide TypeScript types.
 import heatmapJs from "keli-heatmap.js";
 import { useConfigStore } from "../stores";
 
@@ -94,11 +94,11 @@ export default function Heatmap(props: HeatmapProps) {
     refMesh.current.material.uniforms.greyMap.value = texture2;
 
     return () => {
-      greymap._renderer.canvas.remove();
+      heatmap._renderer.canvas.remove();
       greymap._renderer.canvas.remove();
       document.body.removeChild(heatmapContainer);
     };
-  }, []);
+  }, [projection, size]);
 
   return (
     <group visible={heat} {...args}>

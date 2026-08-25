@@ -12,7 +12,7 @@ import type { EChartsType } from "echarts/core";
 const colors = ["#ACA891", "#6E918C"];
 const dataType = { inCount: "进口", outCount: "出口" };
 
-let data: [string[], number[], number[]] = [[], [], []];
+const data: [string[], number[], number[]] = [[], [], []];
 
 for (let i = 0; i < 30; i++) {
   data[0].push(`${i + 1}`.padStart(2, "0"));

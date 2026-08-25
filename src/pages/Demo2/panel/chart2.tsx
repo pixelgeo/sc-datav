@@ -28,7 +28,7 @@ type LineOption = ComposeOption<
 const colors = ["#3061DB", "#BDCFFF"];
 const dataType = { type1: "今年", type2: "去年" };
 
-let data: [string[], number[], number[]] = [[], [], []];
+const data: [string[], number[], number[]] = [[], [], []];
 
 for (let i = 0; i < 30; i++) {
   data[0].push(`${i + 1}`.padStart(2, "0"));

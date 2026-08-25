@@ -1,4 +1,4 @@
-import { useLayoutEffect, type ComponentProps } from "react";
+import { useLayoutEffect, useRef, type ComponentProps } from "react";
 import styled from "styled-components";
 import autofit from "autofit.js";
 
@@ -15,7 +15,8 @@ const Wrapper = styled.div`
 export type AutoFitProps = Omit<ComponentProps<typeof Wrapper>, "id">;
 
 export default function AutoFit(props: AutoFitProps) {
-  const id = `autofit_${Date.now().toString(36)}`;
+  const idRef = useRef(`autofit_${Date.now().toString(36)}`);
+  const id = idRef.current;
 
   useLayoutEffect(() => {
     autofit.init({ el: `#${id}` });
@@ -23,7 +24,7 @@ export default function AutoFit(props: AutoFitProps) {
     return () => {
       autofit.off();
     };
-  }, []);
+  }, [id]);
 
   return <Wrapper id={id} {...props} />;
 }

@@ -65,9 +65,9 @@ const list = [
   { name: "累计增长率", value: 36 },
   { name: "同比增长率", value: 25 },
 ];
-let yName = list.map((item) => item.name);
-let xData = list.map((item) => item.value);
-let barWidth = 8;
+const yName = list.map((item) => item.name);
+const xData = list.map((item) => item.value);
+const barWidth = 8;
 
 const Wrapper = styled.div`
   width: 100%;

@@ -37,26 +37,26 @@ class BentPlaneGeometry extends PlaneGeometry {
     heightSegments?: number
   ) {
     super(width, height, widthSegments, heightSegments);
-    let p = this.parameters;
-    let hw = p.width * 0.5;
-    let a = new Vector2(-hw, 0);
-    let b = new Vector2(0, radius);
-    let c = new Vector2(hw, 0);
-    let ab = new Vector2().subVectors(a, b);
-    let bc = new Vector2().subVectors(b, c);
-    let ac = new Vector2().subVectors(a, c);
-    let r =
+    const p = this.parameters;
+    const hw = p.width * 0.5;
+    const a = new Vector2(-hw, 0);
+    const b = new Vector2(0, radius);
+    const c = new Vector2(hw, 0);
+    const ab = new Vector2().subVectors(a, b);
+    const bc = new Vector2().subVectors(b, c);
+    const ac = new Vector2().subVectors(a, c);
+    const r =
       (ab.length() * bc.length() * ac.length()) / (2 * Math.abs(ab.cross(ac)));
-    let center = new Vector2(0, radius - r);
-    let baseV = new Vector2().subVectors(a, center);
-    let baseAngle = baseV.angle() - Math.PI * 0.5;
-    let arc = baseAngle * 2;
-    let uv = this.attributes.uv;
-    let pos = this.attributes.position;
-    let mainV = new Vector2();
+    const center = new Vector2(0, radius - r);
+    const baseV = new Vector2().subVectors(a, center);
+    const baseAngle = baseV.angle() - Math.PI * 0.5;
+    const arc = baseAngle * 2;
+    const uv = this.attributes.uv;
+    const pos = this.attributes.position;
+    const mainV = new Vector2();
     for (let i = 0; i < uv.count; i++) {
-      let uvRatio = uv.getX(i);
-      let y = pos.getY(i);
+      const uvRatio = uv.getX(i);
+      const y = pos.getY(i);
       mainV.copy(c).rotateAround(center, arc * uvRatio);
       pos.setXYZ(i, mainV.x, y, -mainV.y);
     }

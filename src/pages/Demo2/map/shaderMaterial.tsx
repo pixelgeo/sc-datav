@@ -2,7 +2,7 @@ import { shaderMaterial } from "@react-three/drei";
 import { extend } from "@react-three/fiber";
 import { Color } from "three";
 
-export default extend(
+const ShiftMaterial = extend(
   shaderMaterial(
     {
       time: 0,
@@ -51,3 +51,5 @@ export default extend(
         `
   )
 );
+
+export default ShiftMaterial;

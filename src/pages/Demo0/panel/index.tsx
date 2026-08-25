@@ -151,7 +151,7 @@ export default function Panel() {
       initial = true;
       unSub();
     };
-  }, []);
+  }, [bottomBox, leftBox, leftBox1, rightBox, rightBox1, topBox]);
 
   return (
     <AutoFit>

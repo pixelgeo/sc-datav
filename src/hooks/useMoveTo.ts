@@ -1,4 +1,4 @@
-import { useRef, useLayoutEffect } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import { gsap } from "gsap";
 
 type Direction = "toBottom" | "toTop" | "toLeft" | "toRight";
@@ -12,14 +12,13 @@ const useMoveTo = function <T = null>(
   const eleRef = useRef<T>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
 
-  const restart = (includeDelay = true) => {
-    //   tweenRef.current.invalidate();
+  const restart = useCallback((includeDelay = true) => {
     tweenRef.current?.restart(includeDelay);
-  };
+  }, []);
 
-  const reverse = () => {
+  const reverse = useCallback(() => {
     tweenRef.current?.reverse();
-  };
+  }, []);
 
   useLayoutEffect(() => {
     if (eleRef.current) {
@@ -52,7 +51,10 @@ const useMoveTo = function <T = null>(
     };
   }, [delay, direction, duration, eleRef, fixedTransform]);
 
-  return { ref: eleRef, restart, reverse };
+  return useMemo(
+    () => ({ ref: eleRef, restart, reverse }),
+    [restart, reverse]
+  );
 };
 
 export default useMoveTo;

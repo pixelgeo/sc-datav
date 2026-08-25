@@ -23,7 +23,7 @@ export default function Model() {
 
         const mid = (length - 1) / 2; // 中心点（兼容奇偶）
 
-        let step = 0.1;
+        const step = 0.1;
 
         obj.current.traverse((child) => {
           if (child instanceof Mesh) {
@@ -32,7 +32,7 @@ export default function Model() {
             }
             const index = children.indexOf(child);
 
-            let distance = (index - mid) * step;
+            const distance = (index - mid) * step;
 
             gsap.to(child.position, {
               x: child.position?.x,
